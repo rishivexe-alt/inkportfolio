@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rishi P, embedded engineer</title>
+<meta name="description" content="Rishi P, final-year Electronics & Communication Engineering student working on embedded firmware, RTL, IoT security and autonomous systems.">
+<meta name="theme-color" content="#f6f2e9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg transform='rotate(35 16 16)'%3E%3Crect x='11.5' y='1' width='9' height='15' rx='3' fill='%231b2560'/%3E%3Crect x='11.5' y='15' width='9' height='2' fill='%23c99a3f'/%3E%3Cpath d='M12 17h8c0 6-2 10-4 14-2-4-4-8-4-14z' fill='%238d939c'/%3E%3Cpath d='M16 23v8' stroke='%23333'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f2e9;--dot:#d8d0bf;--ink:#1b2560;--text:#16161a;--muted:#6c675d;--tomato:#ff5a36;--serif:'Instrument Serif',Georgia,serif;--hand:'Caveat','Segoe Print',cursive;--sans:'Satoshi',system-ui,sans-serif;--gutter:clamp(24px,4vw,56px);--pen:240px}
+*,*::before,*::after{box-sizing:border-box;margin:0}
+html,body{overflow-x:hidden}
+@supports(overflow:clip){html,body{overflow-x:clip}}
+html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{position:relative;color:var(--text);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;background:radial-gradient(circle at 13px 13px,var(--dot) 1px,transparent 1.5px) 0 0/26px 26px,var(--paper)}
+a{color:inherit}ul,ol{list-style:none;padding:0}img,svg,canvas{display:block}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
+::selection{background:var(--ink);color:#fff}
+.grain{position:fixed;inset:0;width:100%;height:100%;opacity:.3;mix-blend-mode:multiply;pointer-events:none;z-index:70}
+.skip{position:fixed;left:12px;top:-70px;z-index:90;background:var(--text);color:#fff;padding:10px 18px;border-radius:99px}.skip:focus{top:12px}
+.btn{display:inline-block;padding:13px 25px;border-radius:99px;border:1.5px solid var(--text);background:var(--text);color:#fff;font-weight:700;line-height:1.3;text-decoration:none;transition:background .2s,border-color .2s,color .2s}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.btn.line{background:var(--paper);color:var(--text)}.btn.line:hover{background:var(--text);border-color:var(--text);color:#fff}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px var(--gutter);transition:background .25s,opacity .6s}
+.nav.solid{background:rgb(246 242 233/.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.nav .logo{justify-self:start}.nav .logo svg{height:28px;width:auto}
+.nav nav{display:flex;gap:30px}
+.nav nav a{font-weight:500;text-decoration:none;padding:4px 0;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 2px no-repeat;transition:background-size .25s}
+.nav nav a:hover{background-size:100% 2px}
+.nav .btn{justify-self:end;padding:9px 19px;font-size:15px}
+
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:78px var(--gutter) 92px;overflow:hidden}
+#doodle{position:absolute;inset:0;width:100%;height:100%}
+:where(.hero>*){position:relative}
+.hi{font:600 36px/1.1 var(--hand);transform:rotate(-2deg)}
+#word{width:min(880px,92vw,112svh);aspect-ratio:760/300;margin:2px 0 4px;pointer-events:none}
+.headline{font:400 clamp(30px,3.6vw,50px)/1.08 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.short{margin-top:12px;max-width:54ch;color:var(--muted);text-wrap:balance}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
+.hero .hint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 190px);font:500 21px/1.15 var(--hand);color:var(--muted)}
+.hero .bottle{position:absolute;right:clamp(16px,6vw,96px);bottom:34px;width:90px;transform:rotate(4deg)}
+.bottle svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(5px 9px 7px rgb(60 45 20/.3))}
+.bottle span{position:absolute;right:86%;top:-24px;width:max-content;font:600 22px/1 var(--hand);color:var(--muted);transform:rotate(-8deg)}
+#pool,#pool-shine{transition:fill .5s}
+.hero .clear{position:absolute;right:var(--gutter);top:84px;font:600 22px/1 var(--hand);color:var(--muted);padding:8px}
+.js .late{opacity:0;transition:opacity .7s}.js .late.on{opacity:1}
+.js .nav.late.on{transition:background .25s,opacity .7s}
+
+/* Text the pen writes, one character at a time */
+.w{display:inline-block;white-space:nowrap}
+.c{display:inline-block;white-space:pre;transition:opacity .18s,filter .22s,transform .22s}
+.js .c{opacity:0;filter:blur(1.5px);transform:translateY(3px)}.js .c.on{opacity:1;filter:none;transform:none}
+h2[data-write]{font:700 clamp(50px,6.6vw,92px)/1 var(--hand);color:var(--ink);letter-spacing:-.01em;margin:14px 0 0;max-width:860px}
+.hi,.steps h3{color:var(--ink)}
+.js .gate{opacity:0;transition:opacity .6s}.js .gate.on,.js .gate:focus-within{opacity:1}
+
+section{padding-top:clamp(120px,12vw,170px)}
+.wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:var(--gutter)}
+.about .gate:is(p):not(.kicker){margin-top:34px;max-width:620px;font-size:clamp(17px,1.45vw,20px);color:var(--muted)}
+.skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;max-width:620px}
+.skills li{padding:7px 16px 8px;border:1.5px solid #bdb4a1;border-radius:99px;font-weight:500;background:var(--paper)}
+
+.steps{margin-top:clamp(64px,7vw,100px);display:grid;gap:clamp(64px,6vw,84px)}
+.steps li{display:grid;grid-template-columns:104px 1fr 140px;gap:26px;align-items:center;width:min(100%,600px)}
+.steps li:nth-child(2n){margin-left:auto}
+.num{font:400 78px/1 var(--serif);width:104px;height:104px;display:grid;place-items:center;padding-bottom:8px}
+.steps h3{font:700 44px/1 var(--hand)}
+.steps p:not(.num){margin-top:8px;color:var(--muted);line-height:1.45}
+.icon{width:140px;height:120px}
+
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:58px 40px;margin-top:88px}
+.card{position:relative;display:flex;flex-direction:column;height:100%;padding:14px 14px 20px;background:#fffdf8;text-decoration:none;transform:rotate(var(--tilt));box-shadow:0 1px 2px rgb(60 45 20/.15),0 16px 30px -14px rgb(60 45 20/.35);transition:transform .35s cubic-bezier(.2,.9,.3,1.2),box-shadow .3s}
+.card::before{content:"";position:absolute;left:50%;top:-14px;width:96px;height:28px;transform:translateX(-50%) rotate(-2deg);background:rgb(224 208 168/.72);clip-path:polygon(0 0,3% 25%,0 50%,3% 75%,0 100%,100% 100%,97% 75%,100% 50%,97% 25%,100% 0)}
+.card:hover{transform:translateY(-8px);box-shadow:0 1px 2px rgb(60 45 20/.15),0 28px 42px -16px rgb(60 45 20/.4)}
+.card img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;margin-bottom:6px}
+.card h3{font:700 37px/1 var(--hand);color:var(--c,var(--ink));padding:16px 8px 0}
+.card p{padding:10px 8px 0;color:var(--muted);font-size:16px;line-height:1.5}
+.card .tools{margin-top:auto;padding-top:16px;color:var(--text);font-size:15px;font-weight:500}
+.js .cards .gate{transform:translateY(22px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.js .cards .gate.on,.js .cards .gate:focus-within{transform:none}
+
+.rows{margin-top:72px}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 36px;align-items:center;padding:28px 0;border-top:1.5px solid #bdb4a1}
+.rows li:last-child{border-bottom:1.5px solid #bdb4a1}
+.rows h3{font:400 clamp(24px,2.3vw,31px)/1.15 var(--serif)}
+.rows p{color:var(--muted)}.rows div>p{max-width:62ch;margin-top:4px}
+/* Each grade is a postage stamp with a perforated edge */
+.stamp{filter:drop-shadow(0 6px 7px rgb(60 45 20/.22));transform:rotate(var(--tilt))}
+.stamp>span{display:block;width:154px;padding:11px;background:#fffdf8;--holes:radial-gradient(circle 4px,transparent 97%,#000) -7px -7px/14px 14px,linear-gradient(#000 0 0) center/calc(100% - 12px) calc(100% - 12px) no-repeat;-webkit-mask:var(--holes);mask:var(--holes)}
+.stamp>span>span{display:block;padding:9px 6px 10px;text-align:center;background:var(--s);color:#fff;font-weight:500;font-size:15px;line-height:1.2;position:relative}
+.stamp b{display:block;font:400 44px/1 var(--serif)}
+
+.contact{text-align:center}
+.contact h2{max-width:980px;margin-inline:auto}
+.contact .btn{margin-top:104px;padding:19px 36px;font-size:clamp(19px,1.7vw,23px)}
+.others{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 34px;margin-top:78px;font:600 27px/1.3 var(--hand);color:var(--ink)}
+.others a{text-decoration-thickness:1.5px;text-underline-offset:5px}
+#seal{position:absolute;z-index:21;width:82px;height:82px;pointer-events:none;opacity:0;transform:rotate(-12deg) scale(1.3)}
+#seal.on{opacity:1;transform:rotate(-12deg);transition:opacity .12s,transform .5s cubic-bezier(.3,1.9,.5,1)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding:110px var(--gutter) 34px;font-size:15px;color:var(--muted)}
+footer a{text-decoration:none}footer a:hover{color:var(--text);text-decoration:underline}
+
+.sheet{position:absolute;left:0;top:0;width:100%;pointer-events:none}
+#ink{z-index:20;overflow:hidden}#ink path{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#air{z-index:40;overflow:hidden}
+.pen{position:absolute;left:0;top:0;width:900px;height:900px;margin:-450px 0 0 -450px;visibility:hidden;will-change:transform}
+.pen>div{position:absolute;left:50%;top:50%;width:0;height:0}
+.pen svg{position:absolute;left:0;bottom:0;height:var(--pen);width:auto;transform:translateX(-50%);overflow:visible}
+.drop{position:absolute;width:7px;height:9px;margin:-2px 0 0 -3px;border-radius:50% 50% 50% 50%/65% 65% 40% 40%}
+html:not(.js) .sheet,html:not(.js) #seal,html:not(.js) .bottle{display:none}
+
+@media(max-width:1000px){:root{--pen:190px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li{width:min(100%,540px);grid-template-columns:96px 1fr 140px;gap:18px}}
+@media(max-width:760px){
+  :root{--pen:150px}
+  .nav{grid-template-columns:1fr auto}.nav nav{display:none}
+  .hi{font-size:32px}.hero{padding-bottom:120px}
+  .hero .hint{left:var(--gutter);transform:none;text-align:left}
+  .hero .bottle{width:68px;bottom:26px}
+  .steps li{grid-template-columns:104px 1fr;gap:4px 18px}.icon{grid-column:2}.steps li:nth-child(2n){margin:0}
+  .cards{grid-template-columns:minmax(0,1fr);gap:54px;padding-inline:6px}
+  .rows li{grid-template-columns:minmax(0,1fr)}
+  .contact .btn{padding:17px 28px}#seal{width:58px;height:58px}.others{margin-top:104px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}
+  .js .late,.js .gate,.js .c{opacity:1!important;filter:none!important;transform:none!important}
+  #air,.hero .hint,.bottle span{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to my work</a>
+<svg class="grain" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .4  0 0 0 0 .32  0 0 0 .5 0"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+
+<header class="nav late" id="nav">
+  <a class="logo" href="#top" aria-label="Rishi P, back to top"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="4 2 388 108"><g fill="#7a0708"><path d="M40.5 23.4Q47.4 23.4 53 26.9Q58.6 30.4 61.9 36.9Q65.1 43.4 65.1 52Q65.1 60.6 61.9 67.2Q58.6 73.7 53 77.2Q47.4 80.8 40.5 80.8Q34.7 80.8 30.2 78.4Q25.8 76 23.3 72.2V106.6H6.2V24.2H23.3V32.1Q25.8 28.2 30.2 25.8Q34.6 23.4 40.5 23.4ZM35.4 38.3Q30.3 38.3 26.8 42Q23.2 45.7 23.2 52.1Q23.2 58.5 26.8 62.2Q30.3 65.9 35.4 65.9Q40.5 65.9 44.1 62.2Q47.7 58.4 47.7 52Q47.7 45.6 44.2 42Q40.6 38.3 35.4 38.3ZM62.1 52.1Q62.1 43.5 65.9 37Q69.7 30.4 76.3 26.9Q82.9 23.4 91.1 23.4Q99.3 23.4 105.9 26.9Q112.5 30.4 116.3 37Q120.1 43.5 120.1 52.1Q120.1 60.7 116.2 67.2Q112.4 73.8 105.8 77.3Q99.1 80.8 90.9 80.8Q82.7 80.8 76.2 77.3Q69.6 73.8 65.9 67.3Q62.1 60.8 62.1 52.1ZM102.7 52.1Q102.7 45.4 99.4 41.8Q96 38.2 91.1 38.2Q86.1 38.2 82.8 41.8Q79.5 45.3 79.5 52.1Q79.5 58.8 82.8 62.4Q86 66 90.9 66Q95.8 66 99.3 62.4Q102.7 58.8 102.7 52.1ZM155.2 23.6V41.7H150.5Q144.1 41.7 140.9 44.4Q137.7 47.2 137.7 54.1V80H120.6V24.2H137.7V33.5Q140.7 28.9 145.2 26.2Q149.7 23.6 155.2 23.6ZM185.9 65.5V80H177.2Q167.9 80 162.7 75.5Q157.5 70.9 157.5 60.6V38.4H150.7V24.2H157.5V10.6H174.6V24.2H185.8V38.4H174.6V60.8Q174.6 63.3 175.8 64.4Q177 65.5 179.8 65.5ZM214.8 38.4H205.6V80H188.5V38.4H182.3V24.2H188.5V22.6Q188.5 12.3 194.4 6.9Q200.3 1.6 211.7 1.6Q213.6 1.6 214.5 1.7V16.2Q209.6 15.9 207.6 17.6Q205.6 19.3 205.6 23.7V24.2H214.8ZM210.8 52.1Q210.8 43.5 214.6 37Q218.4 30.4 225 26.9Q231.6 23.4 239.8 23.4Q248 23.4 254.6 26.9Q261.2 30.4 265 37Q268.8 43.5 268.8 52.1Q268.8 60.7 265 67.2Q261.1 73.8 254.5 77.3Q247.8 80.8 239.6 80.8Q231.4 80.8 224.9 77.3Q218.3 73.8 214.6 67.3Q210.8 60.8 210.8 52.1ZM251.4 52.1Q251.4 45.4 248.1 41.8Q244.7 38.2 239.8 38.2Q234.8 38.2 231.5 41.8Q228.2 45.3 228.2 52.1Q228.2 58.8 231.5 62.4Q234.7 66 239.6 66Q244.5 66 248 62.4Q251.4 58.8 251.4 52.1ZM286.4 6V80H269.3V6ZM288.6 9.2Q288.6 5.2 291.5 2.5Q294.3 -0.1 298.8 -0.1Q303.2 -0.1 306 2.5Q308.9 5.2 308.9 9.2Q308.9 13.1 306 15.7Q303.2 18.4 298.8 18.4Q294.3 18.4 291.5 15.7Q288.6 13.1 288.6 9.2ZM307.3 24.2V80H290.2V24.2ZM307.7 52.1Q307.7 43.5 311.5 37Q315.3 30.4 321.9 26.9Q328.5 23.4 336.7 23.4Q344.9 23.4 351.5 26.9Q358.1 30.4 361.9 37Q365.7 43.5 365.7 52.1Q365.7 60.7 361.9 67.2Q358 73.8 351.4 77.3Q344.7 80.8 336.5 80.8Q328.3 80.8 321.8 77.3Q315.2 73.8 311.4 67.3Q307.7 60.8 307.7 52.1ZM348.3 52.1Q348.3 45.4 344.9 41.8Q341.6 38.2 336.7 38.2Q331.7 38.2 328.4 41.8Q325.1 45.3 325.1 52.1Q325.1 58.8 328.3 62.4Q331.6 66 336.5 66Q341.4 66 344.8 62.4Q348.3 58.8 348.3 52.1Z"/><path d="M360.6 77l8.4 25.6 5.3-8.4 9 10.2 4.6-4.2-9-10 9.4-3.4z" stroke="#f6f2e9" stroke-width="3" paint-order="stroke"/></g><path d="M362.6 71l-3-9M368.6 72l4.5-8.5M372.6 76.5l8.5-4.5" fill="none" stroke="#7a0708" stroke-width="2" stroke-linecap="round"/></svg></a>
+  <nav aria-label="Main"><a href="#about">About</a><a href="#process">Process</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+  <a class="btn" href="#contact">Let’s talk ↗</a>
+</header>
+
+<main>
+  <div class="hero" id="top">
+    <canvas id="doodle" aria-hidden="true"></canvas>
+    <h1 class="hi" data-write="hi">hi, i’m rishi</h1>
+    <canvas id="word" role="img" aria-label="portfolio, handwritten"></canvas>
+    <p class="headline late" id="headline"></p>
+    <p class="short late" id="short"></p>
+    <div class="cta late"><a class="btn" href="#work">See my work</a><a class="btn line" href="#contact">Let’s talk ↗</a></div>
+    <p class="hint late" id="hint"></p>
+    <button class="bottle late" id="bottle" type="button" aria-label="Dip the pen to change the ink colour"><span>dip me</span></button>
+    <button class="clear" id="clear" type="button" hidden>clear ✕</button>
+  </div>
+
+  <section id="about" class="about"><div class="wrap">
+    <p class="kicker gate" data-with="about">About me</p>
+    <h2 data-write="about" id="aboutHeading"></h2>
+    <p class="gate" data-with="about" id="aboutText"></p>
+    <ul class="skills gate" data-with="about" id="skills"></ul>
+  </div></section>
+
+  <section id="process"><div class="wrap">
+    <p class="kicker gate" data-with="process">How I build</p>
+    <h2 data-write="process">Derive, build, test, refine.</h2>
+    <ol class="steps" id="steps"></ol>
+  </div></section>
+
+  <section id="work"><div class="wrap">
+    <p class="kicker gate" data-with="work">Selected work</p>
+    <h2 data-write="work">Things I’ve built.</h2>
+    <ul class="cards" id="cards"></ul>
+  </div></section>
+
+  <section id="background"><div class="wrap">
+    <p class="kicker gate" data-with="background">Experience and education</p>
+    <h2 data-write="background">Where I’ve learned.</h2>
+    <ul class="rows gate" data-with="background" id="rows"></ul>
+  </div></section>
+
+  <section id="contact" class="contact"><div class="wrap">
+    <p class="kicker gate" data-with="contact">Contact</p>
+    <h2 data-write="contact">Let’s build something that works.</h2>
+    <a class="btn" id="hiButton"></a>
+    <p class="others" id="others"></p>
+  </div></section>
+</main>
+<footer><span>© Rishi P · written by hand</span><a href="#top">scroll back up, the pen rewinds ↑</a></footer>
+
+<svg class="sheet" id="ink" aria-hidden="true"></svg>
+<div id="seal" aria-hidden="true"></div>
+<div class="sheet" id="air" aria-hidden="true"><div class="pen" id="pen"><div id="nib"></div></div></div>
+
+<script>
+/* ============ MY CONTENT ============ */
+const ME = {
+  name: 'Rishi',
+  headline: 'An embedded engineer with a <i>curious</i> mind.',
+  subline: 'Final-year ECE student working across embedded firmware, RTL, IoT security and autonomous systems.',
+  aboutHeading: 'I like knowing why it works.',
+  about: 'I am an Electronics & Communication Engineering student with a knack for mastering complex concepts rather than relying on memorization. Driven by curiosity, I explore concepts ranging from RTL design and digital systems to embedded platforms and real-time communication, always aiming to understand the “why” behind each implementation. I adapt quickly to new tools and environments, collaborate effectively across disciplines, and leverage strong analytical, problem-solving, and communication skills to develop reliable, efficient solutions.',
+  email: 'rishivexe@gmail.com',
+  github: 'https://github.com/rishivexe-alt',
+  linkedin: 'https://www.linkedin.com/in/rishi-p2105/',
+};
+const SKILLS = ['Embedded firmware', 'RTL design', 'SystemVerilog', 'ESP32 & STM32', 'LoRa & MQTT', 'ROS 2 robotics', 'PCB design'];
+const STEPS = [
+  { title: 'Derive', line: 'Work out on paper what the circuit or protocol should do.', icon: 'pencil' },
+  { title: 'Build', line: 'Turn it into RTL, firmware or a schematic.', icon: 'chip' },
+  { title: 'Test', line: 'Simulate it under normal conditions, then under bad ones.', icon: 'scope' },
+  { title: 'Refine', line: 'Compare with the numbers from step one and fix what doesn’t match.', icon: 'loop' },
+];
+// Set to true to show each project's image at the top of its card.
+const SHOW_PICTURES = false;
+const WORK = [
+  { id: 'incept-3', name: 'INCEPT-3', link: ME.github + '/INCEPT-3', line: 'A 15 V buck converter that switches between 3.3, 5 and 12 V, built around a TLC555.', tools: 'KiCad, ngspice, Multisim' },
+  { id: 'aerocrypt', name: 'AeroCrypt', link: ME.github + '/AeroCrypt', line: 'Encrypted, authenticated telemetry over 433 MHz LoRa, with a live ground dashboard.', tools: 'ESP32, LoRa, AES-128-GCM' },
+  { id: 'aeronexus', name: 'AeroNexus', link: ME.github + '/AeroNexus', line: 'Five simulated drones that fly in formation, share survey work and elect their own leader.', tools: 'ROS 2, AeroStack2, Gazebo' },
+  { id: 'pcb-inspector', name: 'PCB Defect Inspector', link: ME.github + '/PCB-AI-Defect-Inspector', line: 'A YOLOv8 model that finds six kinds of PCB defect, with a dashboard to review them.', tools: 'Python, YOLOv8, Streamlit' },
+  { id: 'aerostack2', name: 'Multi-Drone Survey', link: ME.github + '/aerostack2-multi-drone-systems', line: 'Three simulated quadrotors that hand unfinished survey work to a helper.', tools: 'ROS 2, AeroStack2, Gazebo' },
+  { id: 'secure-iot', name: 'Secure IoT Monitor', link: ME.github + '/AES-Enabled-Industrial-IoT-Monitoring-and-Safety-System', line: 'A safety node that raises its own alarm and sends AES-encrypted readings over MQTT.', tools: 'ESP8266, MQTT, SQLite' },
+  { id: 'mosfet', name: 'MOSFET Simulation', link: ME.github + '/Mosfet-Comsol-DC-Simulation', line: 'A 2D device simulation covering threshold, pinch-off and small-signal gain.', tools: 'COMSOL' },
+  { id: 'ev-charging', name: 'Wireless EV Charging', link: ME.github + '/Robust-Inductive-Wireless-Electric-Vehicle-Charging', line: 'A 30 kHz resonant charger model, tested against air gap and misalignment.', tools: 'MATLAB, Simulink, Python' },
+];
+// Leave out the grade for a row with no stamp.
+const BACKGROUND = [
+  { title: 'Embedded Intern, Mistral Solutions', line: 'Built QGroundControl from source, validated MAVLink against PX4 SITL, and used ROS 2 and AeroStack2 with simulated drones.' },
+  { title: 'B.E. Electronics & Communication Engineering', line: 'Global Academy of Technology, Bengaluru. VTU Honours programme, 2023 to present.', grade: '9.48', unit: 'CGPA' },
+  { title: 'Pre-University, Science', line: 'RNS PU College, Bengaluru, 2023.', grade: '88%', unit: 'Aggregate' },
+  { title: 'ICSE, Class X', line: 'Aryan Presidency School, Bengaluru, 2021.', grade: '94%', unit: 'Aggregate' },
+];
+const INKS = ['#1b2560', '#2343c4', '#ff5a36', '#1f6f54'];
+/* ============ END OF CONTENT ============ */
+
+const $ = id => document.getElementById(id), root = document.documentElement;
+root.classList.add('js');
+const CALM = matchMedia('(prefers-reduced-motion:reduce)').matches, COARSE = matchMedia('(pointer:coarse)').matches;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, k) => a + (b - a) * k;
+const smooth = k => k * k * (3 - 2 * k), esc = s => s.replace(/&/g, '&amp;');
+const TILTS = [-1.6, 1.2, -.6];
+
+$('headline').innerHTML = ME.headline; $('short').textContent = ME.subline;
+$('aboutHeading').textContent = ME.aboutHeading; $('aboutText').textContent = ME.about;
+$('hint').textContent = COARSE ? 'scroll down. the pen keeps writing ✎' : 'psst… draw anywhere up here, then scroll. the pen keeps going ✎';
+$('skills').innerHTML = SKILLS.map(s => `<li>${esc(s)}</li>`).join('');
+$('steps').innerHTML = STEPS.map((s, i) => `<li><p class="num" data-num="${i}">${i + 1}</p><div><h3 data-write="step${i}">${s.title}</h3><p class="gate" data-with="step${i}">${s.line}</p></div><div class="icon" data-icon="${i}"></div></li>`).join('');
+$('cards').innerHTML = WORK.map((w, i) => `<li class="gate" data-with="tick${i}"><a class="card" style="--tilt:${TILTS[i % 3]}deg" href="${w.link}" target="_blank" rel="noopener">${SHOW_PICTURES ? `<img src="assets/work/${w.id}.jpg" width="960" height="600" alt="Screenshot of ${w.name}">` : ''}<h3>${w.name}</h3><p>${w.line}</p><p class="tools">${w.tools}</p></a></li>`).join('');
+$('rows').innerHTML = BACKGROUND.map((b, i) => `<li><div><h3>${esc(b.title)}</h3><p>${b.line}</p></div>${b.grade ? `<p class="stamp" style="--tilt:${[0, -3, 2, -2][i]}deg;--s:${[0, '#1b2560', '#1f6f54', '#a8321c'][i]}"><span><span><b>${b.grade}</b>${b.unit}</span></span></p>` : ''}</li>`).join('');
+const MAILTO = `mailto:${ME.email}?subject=${encodeURIComponent(`Hi ${ME.name} 👋`)}`;
+$('hiButton').textContent = `say hi to ${ME.name.toLowerCase()} ↗`; $('hiButton').href = MAILTO;
+$('others').innerHTML = `<a href="${ME.github}" target="_blank" rel="noopener">github</a><a href="${ME.linkedin}" target="_blank" rel="noopener">linkedin</a><a href="${MAILTO}">${ME.email}</a>`;
+
+/* ---------- Props, drawn in code ---------- */
+$('nib').innerHTML = `<svg viewBox="0 0 44 300"><defs>
+  <linearGradient id="lq"><stop offset="0" stop-color="#070b22"/><stop offset=".16" stop-color="#1c2763"/><stop offset=".3" stop-color="#8d9ae0"/><stop offset=".38" stop-color="#2c3a86"/><stop offset=".72" stop-color="#121a48"/><stop offset=".92" stop-color="#050819"/><stop offset="1" stop-color="#28336f"/></linearGradient>
+  <linearGradient id="gd"><stop offset="0" stop-color="#7a5418"/><stop offset=".28" stop-color="#fff0bd"/><stop offset=".5" stop-color="#d9a945"/><stop offset=".85" stop-color="#8a6120"/><stop offset="1" stop-color="#c99a3f"/></linearGradient>
+  <linearGradient id="st"><stop offset="0" stop-color="#70767f"/><stop offset=".3" stop-color="#f7f9fb"/><stop offset=".5" stop-color="#c3c8cf"/><stop offset=".56" stop-color="#8e949d"/><stop offset=".85" stop-color="#dfe3e8"/><stop offset="1" stop-color="#747a83"/></linearGradient></defs>
+  <path d="M8 26Q8 2 22 2T36 26L38 150H6z" fill="url(#lq)"/><path d="M10 17Q12 4 22 4" fill="none" stroke="#b9c3f5" stroke-width="1.2" opacity=".6"/>
+  <rect x="7.6" y="24" width="28.8" height="4.5" fill="url(#gd)"/>
+  <path d="M28 27V104q0 5 3.6 5t3.6-5V27z" fill="url(#gd)"/><circle cx="31.6" cy="107" r="5" fill="url(#gd)"/><path d="M30 30V102" stroke="#fff5d2" stroke-width="1" opacity=".8"/>
+  <rect x="5.4" y="146" width="33.2" height="9" rx="1.5" fill="url(#gd)"/><rect x="6.4" y="157" width="31.2" height="2" fill="url(#gd)"/>
+  <path d="M7 159H37L34 222H10z" fill="url(#lq)"/><rect x="9.4" y="219" width="25.2" height="5" rx="1.5" fill="url(#gd)"/>
+  <path d="M11.5 224H32.5Q35 246 29.5 266 25 283 22 300 19 283 14.5 266 9 246 11.5 224z" fill="url(#st)" stroke="#5b616a" stroke-width=".6"/>
+  <path d="M15 230H29Q30 244 26.5 256" fill="none" stroke="#5b616a" stroke-width=".7" opacity=".6"/><path d="M15 230Q14 244 17.5 256" fill="none" stroke="#5b616a" stroke-width=".7" opacity=".6"/>
+  <circle cx="22" cy="251" r="2.7" fill="#23262b"/><path d="M22 253V299" stroke="#23262b" stroke-width=".9"/></svg>`;
+// The mouth of the bottle, in the drawing's own units: this is where the pen dips.
+const MOUTH = { x: 50, y: 27, rx: 25, ry: 8, w: 100 };
+$('bottle').insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 100 104" aria-hidden="true"><defs><linearGradient id="gl"><stop offset="0" stop-color="#cfd8df" stop-opacity=".95"/><stop offset=".12" stop-color="#fff" stop-opacity=".9"/><stop offset=".3" stop-color="#dbe3e8" stop-opacity=".55"/><stop offset=".85" stop-color="#b9c5ce" stop-opacity=".75"/><stop offset="1" stop-color="#8c9aa5"/></linearGradient></defs>
+  <path d="M8 58Q8 47 20 46H80Q92 47 92 58V90Q92 101 80 101H20Q8 101 8 90z" fill="url(#gl)" stroke="#8c9aa5" stroke-width="1"/>
+  <path id="pool-body" d="M15 62Q50 69 85 62V88Q85 95 77 95H23Q15 95 15 88z"/>
+  <path d="M20 52V90" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/><path d="M80 66V88" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".35"/>
+  <path d="M23 28V46Q50 56 77 46V28z" fill="url(#gl)" stroke="#8c9aa5" stroke-width="1"/>
+  <ellipse cx="50" cy="26" rx="30" ry="11" fill="#e9eff2" stroke="#8c9aa5" stroke-width="1.2"/><ellipse id="pool" cx="50" cy="27" rx="25" ry="8"/><ellipse id="ripple" cx="50" cy="27" rx="4" ry="1.4" fill="none" stroke="#fff" stroke-width="1" opacity="0"/>
+  <path d="M31 23Q40 19.6 50 20" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".6"/></svg>`);
+$('seal').innerHTML = `<svg viewBox="0 0 100 100"><defs><radialGradient id="wx" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#d9402f"/><stop offset=".5" stop-color="#a81d17"/><stop offset="1" stop-color="#6b0d0c"/></radialGradient></defs><path d="M50 4C64 1 73 10 82 16 94 24 97 38 95 50 98 63 90 76 81 84 71 95 58 95 48 96 35 98 22 91 15 81 4 72 3 58 5 47 3 34 13 23 21 15 29 6 40 7 50 4z" fill="url(#wx)" style="filter:drop-shadow(2px 5px 4px rgb(60 20 10/.4))"/><circle cx="50" cy="50" r="33" fill="#9a1813" stroke="#5e0b0a" stroke-width="1.5"/><path d="M20 62A33 33 0 0 0 80 62" fill="none" stroke="#ee7766" stroke-width="1.6" opacity=".75"/><text x="50" y="66" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="50" fill="#7a100d" stroke="#e0604f" stroke-width=".7">R</text></svg>`;
+
+/* ---------- Ink colour ---------- */
+let inkAt = 0;
+try { inkAt = clamp(+localStorage.getItem('ink') || 0, 0, INKS.length - 1); } catch {}
+const ink = () => INKS[inkAt];
+const paintBottle = () => { $('pool').style.fill = $('pool-body').style.fill = ink(); $('pool-body').style.transition = 'fill .5s'; };
+paintBottle();
+
+/* ---------- Curves ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+const f1 = n => (+n).toFixed(1);
+function curve(p) {
+  let d = `M${f1(p[0][0])} ${f1(p[0][1])}`;
+  for (let i = 0; i < p.length - 1; i++) {
+    const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c;
+    d += `C${f1(b[0] + (c[0] - a[0]) / 6)} ${f1(b[1] + (c[1] - a[1]) / 6)} ${f1(c[0] - (e[0] - b[0]) / 6)} ${f1(c[1] - (e[1] - b[1]) / 6)} ${f1(c[0])} ${f1(c[1])}`;
+  }
+  return d;
+}
+
+/* ---------- The word "portfolio", with a slanted nib ---------- */
+const pts = s => s.trim().split(/\s+/).map(p => p.split(',').map(Number));
+const NIB = 13;
+const WORD = [
+  { key: 'main', nib: NIB, blobs: true, p: pts('14,212 40,190 62,140 72,116 69,170 64,232 59,284 66,236 71,176 76,146 96,122 122,119 137,142 131,176 107,197 80,192 98,202 130,200 160,178 180,126 160,121 148,150 154,189 178,203 202,189 208,152 196,124 181,122 195,131 222,124 240,106 246,126 263,117 268,146 266,200 284,196 302,166 316,96 322,44 316,108 313,170 319,198 340,202 358,182 376,128 394,62 392,38 378,42 371,84 369,152 366,222 360,282 374,270 381,236 386,206 404,199 426,182 446,124 426,122 414,150 419,189 442,203 465,189 470,152 459,124 445,122 459,131 486,124 506,96 526,56 528,36 515,36 505,66 502,126 502,182 510,200 530,200 548,180 560,148 566,120 564,162 566,196 584,203 604,186 622,124 602,121 590,150 595,189 618,203 641,189 646,152 635,124 621,122 636,130 668,124 700,112') },
+  { key: 'cross', nib: NIB, blobs: true, p: pts('296,96 318,92 343,90') },
+  { key: 'dot', nib: NIB, p: pts('563,85 566,90 569,95') },
+  { key: 'swoosh', nib: 5, blobs: true, p: pts('700,112 726,140 724,180 706,224 640,248 480,258 300,256 150,250 70,244') },
+];
+for (const s of WORD) {
+  const out = [], p = s.p;
+  for (let i = 0; i < p.length - 1; i++) {
+    const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c, n = Math.max(2, Math.ceil(Math.hypot(c[0] - b[0], c[1] - b[1])));
+    for (let k = 0; k < n; k++) { const t = k / n, q = j => .5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - e[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + e[j]) * t * t * t); out.push([q(0), q(1)]); }
+  }
+  out.push(p[p.length - 1]);
+  // Real hands slow down on tight curves, so each step costs more the more it turns
+  let cost = 0, last = null; s.at = [0]; s.s = out; s.done = 0;
+  for (let i = 1; i < out.length; i++) { const dx = out[i][0] - out[i - 1][0], dy = out[i][1] - out[i - 1][1], a = Math.atan2(dy, dx); let turn = last === null ? 0 : Math.abs(a - last); if (turn > Math.PI) turn = 2 * Math.PI - turn; last = a; cost += Math.hypot(dx, dy) * (1 + turn * 9); s.at.push(cost); }
+}
+const word = $('word'), pen2d = word.getContext('2d');
+let wordInk = ink(), wordScale = 1;
+function nibLine(g, a, b, nib) {
+  const n = nib / 2 * Math.SQRT1_2;
+  g.beginPath(); g.moveTo(a[0] + n, a[1] - n); g.lineTo(b[0] + n, b[1] - n); g.lineTo(b[0] - n, b[1] + n); g.lineTo(a[0] - n, a[1] + n); g.closePath(); g.fill();
+  const w = g.lineWidth; g.lineWidth = 1; g.stroke(); g.lineWidth = w; // closes the hairline seams between steps
+  g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+}
+const blob = (g, p, r) => { g.beginPath(); g.arc(p[0], p[1], r, 0, 7); g.fill(); };
+function drawWord(s, k) {
+  const goal = k * s.at[s.at.length - 1]; let i = s.done;
+  pen2d.fillStyle = pen2d.strokeStyle = wordInk; pen2d.lineWidth = 1.6; pen2d.lineCap = 'round';
+  if (i === 0 && k > 0 && s.blobs) blob(pen2d, s.s[0], s.nib * .32);
+  while (i < s.s.length - 1 && s.at[i + 1] <= goal + 1e-6) { nibLine(pen2d, s.s[i], s.s[i + 1], s.nib); i++; }
+  if (i === s.s.length - 1 && s.done < i && s.blobs) blob(pen2d, s.s[i], s.nib * .24);
+  s.done = i;
+  return onWord(s.s[i]);
+}
+const onWord = ([x, y]) => ({ x: wordBox.x + x * wordScale, y: wordBox.y + y * wordScale });
+let wordBox = { x: 0, y: 0 };
+function sizeWord() {
+  const r = word.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+  wordBox = { x: r.left + scrollX, y: r.top + scrollY }; wordScale = r.width / 760;
+  const W = Math.round(r.width * d);
+  if (word.width !== W) {
+    word.width = W; word.height = Math.round(W * 300 / 760); pen2d.setTransform(W / 760, 0, 0, W / 760, 0, 0);
+    for (const s of WORD) { const n = s.done; s.done = 0; if (n) drawWord(s, s.at[n] / s.at[s.at.length - 1]); }
+  }
+}
+
+/* ---------- Pieces: everything the pen does, in order ---------- */
+const sheet = $('ink'), air = $('air');
+document.querySelectorAll('[data-write]').forEach(h => {
+  h.setAttribute('aria-label', h.textContent);
+  h.innerHTML = h.textContent.split(' ').map(w => `<span class="w" aria-hidden="true">${[...w].map(c => `<span class="c">${c}</span>`).join('')}</span>`).join(' ');
+});
+const gates = key => [...document.querySelectorAll(`[data-with="${key}"]`)];
+
+// A line of handwriting: the characters appear as the pen loops past them
+function writing(el, key) {
+  const chars = [...el.querySelectorAll('.c')], lines = [];
+  for (const c of chars) {
+    const r = c.getBoundingClientRect(), on = c.classList.contains('on'), y = r.top + r.height / 2 + scrollY - (on || CALM ? 0 : 3), x = r.left + scrollX;
+    let l = lines[lines.length - 1];
+    if (!l || Math.abs(l.y - y) > r.height * .5) lines.push(l = { x, y, h: r.height, end: x, chars: [] });
+    l.end = Math.max(l.end, x + r.width); l.chars.push({ c, at: x + r.width / 2 - l.x });
+  }
+  let at = 0; const segs = [];
+  lines.forEach((l, i) => {
+    if (i) { const p = lines[i - 1], hop = Math.hypot(p.end - l.x, p.y - l.y) * .25; segs.push({ from: at, to: at += hop, a: p, b: l }); }
+    segs.push({ from: at, to: at += l.end - l.x, line: l });
+  });
+  const spot = (l, d) => { const r = .13 * l.h, t = d / (1.15 * r); return { x: l.x + d - .45 * r * Math.sin(t), y: l.y + r * Math.cos(t) - .3 * r }; };
+  return {
+    key, type: 'write', len: at, start: spot(lines[0], 0), end: spot(lines[lines.length - 1], lines[lines.length - 1].end - lines[lines.length - 1].x), lines, gates: gates(key), open: .35,
+    paint(c) { chars.forEach(e => e.style.color = c); },
+    show(k) { const d = k * at; for (const s of segs) if (s.line) for (const c of s.line.chars) c.c.classList.toggle('on', k >= 1 || d >= s.from + c.at && k > 0); },
+    where(k) {
+      const d = k * at, s = segs.find(s => d <= s.to) || segs[segs.length - 1];
+      if (s.line) return { ...spot(s.line, clamp(d - s.from, 0, s.to - s.from)), lift: 0 };
+      const t = smooth((d - s.from) / (s.to - s.from)), a = spot(s.a, s.a.end - s.a.x), b = spot(s.b, 0);
+      return { x: mix(a.x, b.x, t), y: mix(a.y, b.y, t) - 28 * Math.sin(Math.PI * t), lift: 1 };
+    },
+  };
+}
+// A drawn line. t places it: x, y and scale
+function inkLine(d, { key = '', kind = 'ink', x = 0, y = 0, s = 1, open = .02 } = {}) {
+  const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d);
+  if (s !== 1 || x || y) p.setAttribute('transform', `translate(${f1(x)} ${f1(y)}) scale(${s})`);
+  p.style.strokeWidth = 2.6 / s; sheet.append(p);
+  const n = p.getTotalLength(), dash = n + 1; p.style.strokeDasharray = `${dash} ${dash}`; p.style.strokeDashoffset = dash;
+  const spot = k => { const q = p.getPointAtLength(n * k); return { x: x + q.x * s, y: y + q.y * s, lift: 0 }; };
+  return { key, type: kind, len: n * s, start: spot(0), end: spot(1), gates: key ? gates(key) : [], open, paint(c) { p.style.stroke = c; }, show(k) { p.style.strokeDashoffset = k >= 1 ? 0 : dash - n * k; p.style.visibility = k > 0 ? 'visible' : 'hidden'; }, where: spot };
+}
+function hop(a, b) {
+  const len = Math.hypot(b.x - a.x, b.y - a.y), arc = Math.min(28, len * .25);
+  return { type: 'move', len, start: b, end: b, gates: [], paint() {}, show() {}, where: k => { const t = smooth(k); return { x: mix(a.x, b.x, t), y: mix(a.y, b.y, t) - arc * Math.sin(Math.PI * k), lift: 1 }; } };
+}
+
+const ICONS = {
+  pencil: ['M10 50 L14 36 L46 4 L58 16 L26 48 Z', 'M40 10 L52 22', 'M34 57 C44 50 54 60 66 52'],
+  chip: ['M19 14 L51 14 L51 46 L19 46 Z', 'M27 23 L43 23 L43 37 L27 37 Z', 'M27 14 L27 6', 'M35 14 L35 6', 'M43 14 L43 6', 'M51 24 L60 24', 'M51 36 L60 36', 'M43 46 L43 54', 'M35 46 L35 54', 'M27 46 L27 54', 'M19 36 L10 36', 'M19 24 L10 24'],
+  scope: ['M14 5 L56 5 Q63 5 63 12 L63 38 Q63 45 56 45 L14 45 Q7 45 7 38 L7 12 Q7 5 14 5 Z', 'M13 26 L20 26 C24 8 29 8 33 25 C37 42 42 42 46 26 L57 26', 'M22 54 L48 54'],
+  loop: ['M57 34 C55 46 46 54 35 54 C21 54 11 43 11 30 C11 17 21 7 35 7 C43 7 50 11 54 17', 'M56 5 L55 18 L42 17', 'M24 31 L32 39 L47 22'],
+};
+
+let pieces = [], byKey = {}, hello, total = 0, box = {};
+function build() {
+  const kept = pieces.map(p => p.ink);
+  air.style.height = '0'; sheet.style.height = '0';
+  const W = root.clientWidth, H = document.body.offsetHeight, wide = W > 760;
+  air.style.height = H + 'px'; sheet.setAttribute('height', H); sheet.style.height = H + 'px'; sheet.replaceChildren();
+  sizeWord(); sizeDoodle();
+  hello = writing(document.querySelector('.hi'), 'hi');
+
+  const list = []; let at = onWord(WORD[3].s[WORD[3].s.length - 1]), seed = 5;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const add = p => { if (Math.hypot(p.start.x - at.x, p.start.y - at.y) > 2) list.push(hop(at, p.start)); list.push(p); at = p.end; return p; };
+  const rect = e => { const r = e.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height, r: r.right + scrollX, b: r.bottom + scrollY }; };
+  // Card tilts would shift the measurements, so walk the offsets instead
+  const flat = e => { let x = 0, y = 0, n = e; while (n) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return { x, y, w: e.offsetWidth, h: e.offsetHeight }; };
+  const wrap = rect(document.querySelector('#about .wrap')), pad = parseFloat(getComputedStyle(document.querySelector('.wrap')).paddingLeft);
+  const left = wrap.x + pad, right = wrap.r - pad, margin = wide ? Math.min(W - 16, right + Math.max(pad * .5, Math.min(70, (W - right) * .45))) : W - 11;
+
+  // A loose thread to the next thing: down a clear lane, across a gap, in from the left
+  const thread = (to, { lane = null, sway = 70, cross = null, enter = true } = {}) => {
+    const a = at, p = [[a.x, a.y]], room = lane === null ? 0 : Math.max(3, Math.min(sway, W - lane - 8, lane - 8));
+    let low = cross ?? to.y - 40;
+    if (lane !== null) {
+      const y0 = a.y + Math.min(60, (low - a.y) * .3), y1 = low - 36, n = Math.max(1, Math.round((y1 - y0) / 170)), loop = y1 - y0 > 330 && room > 24 ? Math.round(n / 2) : -1;
+      if (Math.abs(lane - a.x) > 60) p.push([lane - Math.sign(lane - a.x) * (room + 44), y0 - 38]); // turn into the lane without swinging past it
+      for (let i = 0; i <= n; i++) {
+        const y = mix(y0, y1, i / n), x = lane + (i % 2 ? 1 : -1) * room * (.55 + rnd() * .45);
+        if (i === loop) { const r = Math.min(24, room * .6); p.push([x + 7, y - r * 1.7]); for (let q = 0; q <= 8; q++) p.push([x + r - r * Math.cos(q * Math.PI / 4), y + r * Math.sin(q * Math.PI / 4) + q * r * .1]); p.push([x + 7, y + r * 2.6]); }
+        else p.push([x, y]);
+      }
+    }
+    const g = Math.min(40, to.x - 9);
+    if (cross !== null && lane === null && Math.abs(to.x - a.x) < 200) p.push([a.x + 30, mix(a.y, to.y, .35)], [to.x + (to.x > a.x ? -8 : 14), mix(a.y, to.y, .74)]);
+    else if (cross !== null) {
+      const x0 = lane ?? a.x + (to.x > a.x ? 20 : -20), x1 = to.x - (enter ? g * .4 : 0);
+      if (lane === null) p.push([a.x + (to.x > a.x ? -10 : 26), mix(a.y, cross, .55)]);
+      for (const q of [.22, .5, .78]) p.push([mix(x0, x1, q), cross + (q === .5 ? -9 : 9)]);
+    }
+    if (enter) {
+      if (cross !== null) p.push([to.x - g * .72, cross + 24], [to.x - g, mix(cross, to.y, .62)]); else p.push([to.x - g, to.y - 34]);
+      p.push([to.x - g * .6, to.y - 3]);
+    }
+    p.push([to.x, to.y]);
+    return add(inkLine(curve(p), { kind: 'thread' }));
+  };
+  const head = key => document.querySelector(`[data-write="${key}"]`);
+  const gapAbove = id => rect($(id)).y + parseFloat(getComputedStyle($(id)).paddingTop) * .42;
+  const ring = (cx, cy, rx, ry, o = {}) => { const q = [], n = 28, w = rnd() * 6, a0 = o.from ?? -2; for (let i = 0; i <= n; i++) { const k = i / n, a = a0 + k * Math.PI * 2 * 1.12, r = 1 + .04 * Math.sin(a * 2 + w) + k * .05; q.push([cx + Math.cos(a) * rx * r, cy + Math.sin(a) * ry * r]); } return inkLine(curve(q), o); };
+
+  // About
+  let h = writing(head('about'), 'about');
+  const side = Math.max(wide ? 20 : 11, left - 62); thread(h.start, { lane: side, sway: Math.min(52, left - side - 5) }); add(h);
+  // Process
+  h = writing(head('process'), 'process');
+  thread(h.start, { lane: W > 1000 ? left + 860 : margin, cross: gapAbove('process') }); add(h);
+  STEPS.forEach((s, i) => {
+    const n = rect(document.querySelector(`[data-num="${i}"]`)), c = ring(n.x + n.w / 2, n.y + n.h / 2, 47, 46);
+    const prev = i ? rect(document.querySelectorAll('.steps li')[i - 1]).b : h.end.y + 30, own = rect(document.querySelectorAll('.steps li')[i]).y;
+    c.show(0); wide ? thread(c.start, { cross: mix(prev, own, .5), enter: false }) : thread(c.start, { enter: false, cross: mix(prev, own, .45) });
+    add(c); add(writing(head('step' + i), 'step' + i));
+    const b = rect(document.querySelector(`[data-icon="${i}"]`));
+    for (const d of ICONS[s.icon]) add(inkLine(d, { x: b.x, y: b.y, s: 2 }));
+  });
+  // Work
+  h = writing(head('work'), 'work');
+  thread(h.start, { cross: gapAbove('work') }); add(h);
+  const under = (g, back = true) => { const l = g.lines[g.lines.length - 1], y = l.y + l.h * .62, w = l.end - l.x; add(inkLine(curve([[l.x + 4, y + 4], [l.x + w * .3, y - 3], [l.x + w * .62, y + 3], [l.end + 10, y - 6], ...(back ? [[l.x + w * .7, y + 9], [l.x + w * .42, y + 11]] : [])]))); };
+  under(h);
+  document.querySelectorAll('.card').forEach((c, i) => { const r = flat(c), x = r.x + r.w - 14, y = r.y - 14; add(inkLine(curve([[x - 18, y - 6], [x - 13, y + 1], [x - 7, y + 9], [x + 2, y - 8], [x + 20, y - 27]]), { key: 'tick' + i })); });
+  // Background
+  h = writing(head('background'), 'background');
+  const spare = W > 1000 && WORK.length % 3 ? Math.min(margin, at.x + 120) : margin;
+  thread(h.start, { lane: spare, cross: gapAbove('background') }); add(h); under(h, false);
+  // Contact
+  h = writing(head('contact'), 'contact');
+  thread(h.start, { lane: margin, cross: gapAbove('contact') }); add(h);
+  const b = rect($('hiButton')), rx = b.w / 2 + 17, ry = b.h / 2 + 14, cx = b.x + b.w / 2, cy = b.y + b.h / 2, e = h.end, tip = { x: cx + rx * .72, y: b.y - 26 };
+  add(inkLine(curve([[e.x + 12, e.y + 4], [Math.min(W - 14, Math.max(e.x + 70, tip.x + 60)), mix(e.y, tip.y, .3)], [Math.min(W - 22, tip.x + 46), mix(e.y, tip.y, .75)], [tip.x, tip.y]])));
+  add(inkLine(`M${f1(tip.x + 19)} ${f1(tip.y - 9)}L${f1(tip.x)} ${f1(tip.y)}L${f1(tip.x + 13)} ${f1(tip.y + 15)}`));
+  add(ring(cx, cy, rx, ry, { from: -.5 }));
+  const size = wide ? 1 : .7, hx = cx + rx + (wide ? 52 : 27), hy = cy + (wide ? 0 : 4);
+  add(inkLine('M0 13C-7 3-20-3-15-13C-11-21-2-16 0-8C3-17 13-20 16-12C20-2 7 4 1 14', { x: hx, y: hy, s: size, key: 'heart' }));
+  const seal = $('seal'), sw = seal.offsetWidth; seal.style.left = f1(wide ? hx + 42 : Math.min(W - sw - 16, cx + 70)) + 'px'; seal.style.top = f1(wide ? cy - sw / 2 + 8 : b.b + 28) + 'px';
+
+  // Give every piece its slice of scroll, laid end to end
+  const vh = innerHeight; let end = 0;
+  for (const p of list) {
+    const down = Math.max(0, p.end.y - p.start.y);
+    p.budget = Math.max(1, p.type === 'move' ? Math.min(12, p.len * .06) : p.type === 'write' ? p.len * .17 : p.type === 'thread' && down > 260 ? down * .72 + 10 : p.len * .08 + down * .6);
+    p.from = Math.max(end, p.start.y - 60);
+    // Never let the pen run off the bottom of the screen
+    for (let k = .1; k <= 1.001; k += .1) p.budget = Math.max(p.budget, (p.where(Math.min(1, k)).y - vh * .19 - p.from) / k);
+    end = p.from + p.budget; p.k = -1;
+  }
+  total = end; box = { vh, W, H, max: H - vh };
+  pieces = list; byKey = {}; pieces.forEach((p, i) => { if (p.key) byKey[p.key] = p; p.ink = kept[i] || null; if (p.ink) dye(p, p.ink); });
+  hello.show(helloDone ? 1 : 0); hello.paint(wordInk);
+}
+function dye(p, c) { p.ink = c; p.paint(c); for (const g of p.gates) g.style.setProperty('--c', c); }
+function setPiece(p, k) {
+  if (k === p.k) return;
+  if (k > 0 && !(p.k > 0) && !(p.k === -1 && p.ink)) dye(p, ink()); // ink goes on in the colour the pen holds now
+  if (k <= 0) p.ink = null;
+  p.k = k; p.show(k);
+  for (const g of p.gates) g.classList.toggle('on', k >= p.open);
+  if (p.key === 'heart') $('seal').classList.toggle('on', k >= 1);
+}
+const setAll = v => { for (const p of pieces) setPiece(p, clamp((v - p.from) / p.budget, 0, 1)); };
+function wanted() {
+  if (scrollY < 2) return 0;
+  return Math.max(scrollY + box.vh * .62, total - (box.max - 20 - scrollY) * 2.5);
+}
+
+/* ---------- Drawing on the first screen ---------- */
+const pad = $('doodle'), padInk = pad.getContext('2d'), hero = $('top');
+let strokes = [], drawing = null, pointer = null, lastScroll = 0;
+function doodleLine(s, i) { padInk.fillStyle = padInk.strokeStyle = s.c; padInk.lineWidth = 1.4; padInk.lineCap = 'round'; const m = pad.clientWidth / 2; const q = j => [s.p[j][0] + m, s.p[j][1]]; if (i === 0) blob(padInk, q(0), 2.4); else nibLine(padInk, q(i - 1), q(i), 8); }
+function sizeDoodle() {
+  const d = Math.min(2, devicePixelRatio || 1), W = pad.clientWidth, H = pad.clientHeight;
+  if (pad.width === Math.round(W * d) && pad.height === Math.round(H * d)) return;
+  pad.width = Math.round(W * d); pad.height = Math.round(H * d); padInk.setTransform(d, 0, 0, d, 0, 0);
+  for (const s of strokes) s.p.forEach((_, i) => doodleLine(s, i));
+}
+const local = e => { const r = pad.getBoundingClientRect(); return [e.clientX - r.left - pad.clientWidth / 2, e.clientY - r.top]; };
+if (!CALM) {
+  hero.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; pointer = { x: e.clientX, y: e.clientY }; if (drawing) for (const q of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) { drawing.p.push(local(q)); doodleLine(drawing, drawing.p.length - 1); } });
+  hero.addEventListener('pointerleave', () => { if (!drawing) pointer = null; });
+  hero.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' || e.button || e.target.closest('a,button') || !helloDone || dip) return; e.preventDefault(); hero.setPointerCapture(e.pointerId); pointer = { x: e.clientX, y: e.clientY }; drawing = { c: ink(), p: [local(e)] }; strokes.push(drawing); doodleLine(drawing, 0); $('clear').hidden = false; });
+  for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { drawing = null; });
+}
+$('clear').onclick = () => { strokes = []; padInk.clearRect(0, 0, pad.clientWidth, pad.clientHeight); $('clear').hidden = true; };
+
+/* ---------- Dipping the pen ---------- */
+let dip = null;
+$('bottle').onclick = () => {
+  if (dip) return;
+  if (CALM) return changeInk();
+  if (!helloDone) finishIntro();
+  const r = $('bottle').querySelector('svg').getBoundingClientRect(), s = r.width / 104;
+  dip = { t: performance.now(), a: { x, y }, m: { x: r.left + scrollX + r.width * MOUTH.x / MOUTH.w, y: r.top + scrollY + (MOUTH.y + 3) * s }, wet: false, dripped: false };
+};
+function changeInk() { inkAt = (inkAt + 1) % INKS.length; paintBottle(); try { localStorage.setItem('ink', inkAt); } catch {} }
+function dipSpot(now) {
+  const t = (now - dip.t) / 1000, m = dip.m, up = { x: m.x, y: m.y - 74 };
+  const leg = (a, b, k, arc = 0) => ({ x: mix(a.x, b.x, smooth(k)), y: mix(a.y, b.y, smooth(k)) - arc * Math.sin(Math.PI * k), lift: 1 });
+  const deep = { x: m.x, y: m.y + 20 };
+  let s, clip = null;
+  if (t < .55) s = leg(dip.a, up, t / .55, 40);
+  else if (t < .85) { s = leg(up, deep, (t - .55) / .3); clip = m.y; }
+  else if (t < 1.15) { s = { ...deep, lift: .4 }; clip = m.y; if (!dip.wet) { dip.wet = true; changeInk(); $('ripple').animate([{ rx: '4px', ry: '1.3px', opacity: .9 }, { rx: '23px', ry: '7px', opacity: 0 }], { duration: 800, easing: 'ease-out' }); } }
+  else if (t < 1.5) { s = leg(deep, up, (t - 1.15) / .35); clip = m.y; }
+  else if (t < 1.85) { s = { ...up, lift: 1 }; if (!dip.dripped) { dip.dripped = true; const d = document.createElement('i'); d.className = 'drop'; d.style.cssText = `left:${up.x}px;top:${up.y - 12}px;background:${ink()}`; air.append(d); d.animate([{ transform: 'scale(.4)' }, { transform: 'scale(1)', offset: .35 }, { transform: 'translateY(86px) scale(1,1.25)' }], { duration: 420, easing: 'cubic-bezier(.5,0,1,.7)' }).onfinish = () => d.remove(); } }
+  else { dip = null; return null; }
+  return { ...s, clip };
+}
+
+/* ---------- The intro ---------- */
+let helloDone = false, intro = null, introStep = 0;
+const lineUp = s => onWord(s.s[0]), lineEnd = s => onWord(s.s[s.s.length - 1]);
+function makeIntro() {
+  const [main, cross, dot, swoosh] = WORD, off = { x: root.clientWidth + 160, y: hello.start.y + 120 };
+  const go = (a, b, ms, arc = 28) => ({ ms, run: k => { const p = a(), q = b(), t = smooth(k); return { x: mix(p.x, q.x, t), y: mix(p.y, q.y, t) - arc * Math.sin(Math.PI * k), lift: 1 }; } });
+  const pull = (s, ms) => ({ ms, run: k => ({ ...drawWord(s, k), lift: 0 }) });
+  return [go(() => off, () => hello.start, 700, 0), { ms: 1100, run: k => { hello.show(k); return hello.where(k); } }, go(() => hello.end, () => lineUp(main), 450), pull(main, 3300), go(() => lineEnd(main), () => lineUp(cross), 280), pull(cross, 350), go(() => lineEnd(cross), () => lineUp(dot), 260), pull(dot, 120), go(() => lineEnd(dot), () => lineUp(swoosh), 240), pull(swoosh, 1000)];
+}
+function finishIntro(fast) {
+  intro = null; helloDone = true; hello.show(1); for (const s of WORD) drawWord(s, 1);
+  document.querySelectorAll('.late').forEach((e, i) => fast ? e.classList.add('on') : setTimeout(() => e.classList.add('on'), i * 140));
+}
+
+/* ---------- Every frame ---------- */
+const pen = $('pen'), nib = $('nib');
+let v = 0, x = 0, y = 0, vx = 0, lift = 1, lock = 0, job = null, last = 0, shadow = '';
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(50, now - last || 16), f = dt / 16.7, ease = k => 1 - Math.pow(1 - k, f); last = now;
+  let spot = null, task;
+  if (intro) {
+    if (scrollY > 2) finishIntro(true);
+    else {
+      let t = now - intro.t, i = 0; while (i < intro.steps.length && t >= intro.steps[i].ms) t -= intro.steps[i++].ms;
+      while (introStep < i) intro.steps[introStep++].run(1);
+      if (i === intro.steps.length) finishIntro(); else { spot = intro.steps[i].run(t / intro.steps[i].ms); task = i; }
+    }
+  } else if (!helloDone) return;
+
+  const goal = wanted(); v += (goal - v) * ease(.22); if (Math.abs(goal - v) < .3) v = goal; if (goal === 0 && v < pieces[0].from) v = 0;
+  setAll(v);
+  let clip = null;
+  if (dip) { const d = dipSpot(now); if (d) { spot = d; clip = d.clip; task = 'dip'; } }
+  if (!spot && pointer && helloDone && (drawing || now - lastScroll > 500) && scrollY < box.vh * .6) { spot = { x: pointer.x + scrollX, y: pointer.y + scrollY, lift: drawing ? 0 : 1 }; task = 'hand'; }
+  if (!spot) {
+    let done = null, live = null;
+    for (const p of pieces) { if (p.k >= 1) done = p; else { if (p.k > 0) live = p; break; } }
+    if (live) { spot = live.where(live.k); task = live; }
+    else { const e = done ? done.end : lineEnd(WORD[3]); spot = { x: e.x + (done ? 0 : 6), y: e.y, lift: 1 }; task = done || 'rest'; }
+  }
+  // Glide to a new job like a hand would, then keep the nib exactly on the ink
+  if (task !== job) { const near = Math.hypot(spot.x - x, spot.y - y) < 12; job = task; lock = near ? 1 : 0; }
+  lock = Math.min(1, lock + dt / 120);
+  const k = mix(ease(.55), 1, lock), px = x; x += (spot.x - x) * k; y += (spot.y - y) * k;
+  vx += ((x - px) / f - vx) * ease(.18); lift += (spot.lift - lift) * ease(.32);
+  pen.style.transform = `translate(${x.toFixed(1)}px,${(y - 12 * lift).toFixed(1)}px)`;
+  nib.style.transform = `rotate(${(32 + clamp(vx * .7, -9, 9)).toFixed(2)}deg)`;
+  const s = `drop-shadow(${(3 + 15 * lift).toFixed(0)}px ${(3 + 19 * lift).toFixed(0)}px ${(2 + 9 * lift).toFixed(0)}px rgb(50 38 18/${(.42 - .18 * lift).toFixed(2)}))`;
+  if (s !== shadow) nib.style.filter = shadow = s;
+  // While dipping, hide the part of the nib that is under the ink
+  pen.style.clipPath = clip === null ? '' : `inset(-600px -600px ${(450 - (clip - (y - 12 * lift))).toFixed(1)}px -600px)`;
+}
+
+/* ---------- Start ---------- */
+const onScroll = () => { $('nav').classList.toggle('solid', scrollY > 30); lastScroll = performance.now(); };
+addEventListener('scroll', onScroll, { passive: true }); onScroll(); lastScroll = 0;
+const fonts = ['700 60px Caveat', '600 36px Caveat', '400 40px "Instrument Serif"', 'italic 400 40px "Instrument Serif"', '500 17px Satoshi'];
+Promise.race([Promise.allSettled(fonts.map(f => document.fonts.load(f))).then(() => document.fonts.ready), new Promise(r => setTimeout(r, 2500))]).then(() => {
+  build();
+  if (CALM) { finishIntro(true); for (const p of pieces) setPiece(p, 1); }
+  else {
+    pen.style.visibility = 'visible';
+    if (scrollY > 40) { finishIntro(true); v = wanted(); }
+    else { x = root.clientWidth + 160; y = hello.start.y + 120; intro = { t: performance.now() + 250, steps: makeIntro() }; }
+    requestAnimationFrame(frame);
+  }
+  const shape = () => `${root.clientWidth}x${document.querySelector('main').offsetHeight}`;
+  let size = shape(), timer;
+  const again = () => { clearTimeout(timer); timer = setTimeout(() => {
+    if (shape() === size && Math.abs(innerHeight - box.vh) < 120) return;
+    const way = box.max > 0 ? scrollY / box.max : 0, wide = root.clientWidth !== box.W;
+    build(); size = shape();
+    if (wide && way > .01) scrollTo({ top: way * box.max, behavior: 'instant' });
+    if (CALM) for (const p of pieces) setPiece(p, 1); else { v = wanted(); setAll(v); lock = 0; }
+  }, 150); };
+  new ResizeObserver(again).observe(document.querySelector('main')); addEventListener('resize', again);
+});
+</script>
+</body>
+</html>
